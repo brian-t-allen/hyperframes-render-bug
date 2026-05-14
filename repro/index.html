@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Hyperframes Stretch Repro</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      .scene-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 1920 / 1080;
+        object-fit: cover;
+        object-position: center center;
+      }
+
+      .transition-overlay {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.86;
+      }
+
+      .composition-marker {
+        position: absolute;
+        right: 52px;
+        bottom: 52px;
+        z-index: 50;
+        padding: 18px 24px;
+        background: rgba(0, 0, 0, 0.72);
+        border: 4px solid rgba(255, 255, 255, 0.9);
+        color: #fff;
+        font: 700 36px Arial, Helvetica, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="124.36"
+      data-width="1920"
+      data-height="1080"
+    >
+      <video
+        id="clip01-video"
+        class="clip scene-video"
+        src="videos/clip_01_reference_grid.mp4"
+        muted
+        playsinline
+        preload="auto"
+        data-start="0"
+        data-duration="32.6"
+        data-track-index="0"
+      ></video>
+      <audio
+        id="clip01-audio"
+        src="videos/clip_01_reference_grid.mp4"
+        data-start="0"
+        data-duration="32.6"
+        data-track-index="1"
+        data-volume="1"
+      ></audio>
+
+      <video
+        id="clip02-video"
+        class="clip scene-video"
+        src="videos/clip_02_after_transition_grid.mp4"
+        muted
+        playsinline
+        preload="auto"
+        data-start="32.6"
+        data-duration="31.76"
+        data-track-index="2"
+      ></video>
+      <audio
+        id="clip02-audio"
+        src="videos/clip_02_after_transition_grid.mp4"
+        data-start="32.6"
+        data-duration="31.76"
+        data-track-index="3"
+        data-volume="1"
+      ></audio>
+
+      <video
+        id="clip03-video"
+        class="clip scene-video"
+        src="videos/clip_03_after_second_transition_grid.mp4"
+        muted
+        playsinline
+        preload="auto"
+        data-start="64.36"
+        data-duration="60"
+        data-track-index="4"
+      ></video>
+      <audio
+        id="clip03-audio"
+        src="videos/clip_03_after_second_transition_grid.mp4"
+        data-start="64.36"
+        data-duration="60"
+        data-track-index="5"
+        data-volume="1"
+      ></audio>
+
+      <img
+        id="transition-01-to-02"
+        class="clip transition-overlay"
+        src="assets/transition_overlay.png"
+        data-start="31.6"
+        data-duration="2"
+        data-track-index="40"
+      />
+      <img
+        id="transition-02-to-03"
+        class="clip transition-overlay"
+        src="assets/transition_overlay.png"
+        data-start="63.36"
+        data-duration="2"
+        data-track-index="41"
+      />
+
+      <div
+        id="marker-clip-01"
+        class="clip composition-marker"
+        data-start="0"
+        data-duration="32.6"
+        data-track-index="50"
+      >
+        COMPOSITION 00.000-32.600 / CLIP 01
+      </div>
+      <div
+        id="marker-clip-02"
+        class="clip composition-marker"
+        data-start="32.6"
+        data-duration="31.76"
+        data-track-index="51"
+      >
+        COMPOSITION 32.600-64.360 / CLIP 02
+      </div>
+      <div
+        id="marker-clip-03"
+        class="clip composition-marker"
+        data-start="64.36"
+        data-duration="60"
+        data-track-index="52"
+      >
+        COMPOSITION 64.360-124.360 / CLIP 03
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const duration = 124.36;
+        let currentTime = 0;
+        let playbackRate = 1;
+        window.__timelines.main = {
+          duration() {
+            return duration;
+          },
+          time() {
+            return currentTime;
+          },
+          seek(time) {
+            currentTime = Math.max(0, Math.min(duration, Number(time) || 0));
+            return this;
+          },
+          totalTime(time) {
+            if (arguments.length > 0) {
+              return this.seek(time);
+            }
+            return currentTime;
+          },
+          pause() {
+            return this;
+          },
+          play() {
+            return this;
+          },
+          timeScale(value) {
+            if (arguments.length > 0) {
+              playbackRate = Number(value) || 1;
+              return this;
+            }
+            return playbackRate;
+          },
+        };
+      })();
+    </script>
+  </body>
+</html>

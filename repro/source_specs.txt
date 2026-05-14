@@ -1,0 +1,41 @@
+== clip_01_reference_grid.mp4 ==
+codec_name=h264
+profile=High
+width=1920
+height=1080
+sample_aspect_ratio=1:1
+display_aspect_ratio=16:9
+pix_fmt=yuv420p
+field_order=progressive
+r_frame_rate=25/1
+avg_frame_rate=25/1
+duration=32.600000
+nb_frames=815
+
+== clip_02_after_transition_grid.mp4 ==
+codec_name=h264
+profile=High
+width=1920
+height=1080
+sample_aspect_ratio=1:1
+display_aspect_ratio=16:9
+pix_fmt=yuv420p
+field_order=progressive
+r_frame_rate=25/1
+avg_frame_rate=25/1
+duration=31.760000
+nb_frames=794
+
+== clip_03_after_second_transition_grid.mp4 ==
+codec_name=h264
+profile=High
+width=1920
+height=1080
+sample_aspect_ratio=1:1
+display_aspect_ratio=16:9
+pix_fmt=yuv420p
+field_order=progressive
+r_frame_rate=25/1
+avg_frame_rate=25/1
+duration=60.000000
+nb_frames=1500
